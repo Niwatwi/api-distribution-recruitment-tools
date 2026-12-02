@@ -94,7 +94,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (pathname.startsWith("/apply/")) return <>{children}</>;
 
   return (
-    <div className="min-h-screen bg-[#101010] text-slate-200 md:flex md:h-screen md:overflow-hidden">
+    <div className="api-app-shell min-h-screen bg-[#101010] text-slate-200 md:flex md:h-screen md:overflow-hidden">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[#343434] bg-[#171717] md:flex print:hidden">
         <div className="flex items-center border-b border-[#343434] px-6 py-5">
           <Link href="/dashboard" className="flex items-center gap-3">

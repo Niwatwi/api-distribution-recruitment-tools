@@ -61,6 +61,23 @@ html[data-theme="light"] textarea[class*="text-white"] {
   color: #1e293b !important;
 }
 
+html[data-theme="light"] .api-app-shell {
+  background-color: #edf5e9 !important;
+}
+
+html[data-theme="light"] .api-app-shell aside,
+html[data-theme="light"] .api-app-shell header {
+  background-color: #f9fcf7 !important;
+}
+
+html[data-theme="light"] .api-app-shell aside {
+  border-color: #d7e3d2 !important;
+}
+
+html[data-theme="light"] .api-app-shell main {
+  background-color: #edf5e9;
+}
+
 @media print {
   @page {
     size: landscape;
