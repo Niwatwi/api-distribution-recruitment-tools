@@ -6,6 +6,11 @@ import { ThemeProvider } from "@/components/theme-provider";
 export const metadata: Metadata = {
   title: "API Distribution | Recruitment & Workforce",
   description: "ระบบสรรหาและบริหารกำลังคน บริษัท เอพีไอ ดิสทริบิวชั่น จำกัด",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
 };
 
 export default function RootLayout({
