@@ -150,6 +150,92 @@ export async function POST(request: Request) {
   );
 }
 
+export async function PUT(request: Request) {
+  const context = await getAdminContext(request);
+  if (!context.ok)
+    return Response.json(
+      { error: context.message },
+      { status: context.status },
+    );
+
+  let body: { userId?: unknown; fullName?: unknown; email?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Invalid request body" }, { status: 400 });
+  }
+
+  if (
+    !body ||
+    typeof body.userId !== "string" ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.userId) ||
+    typeof body.fullName !== "string" ||
+    typeof body.email !== "string"
+  ) {
+    return Response.json({ error: "ข้อมูลผู้ใช้ไม่ถูกต้อง" }, { status: 400 });
+  }
+
+  const userId = body.userId;
+  const fullName = body.fullName.trim();
+  const email = body.email.trim().toLowerCase();
+  if (!fullName || fullName.length > 160) {
+    return Response.json(
+      { error: "กรุณาระบุชื่อ-นามสกุลไม่เกิน 160 ตัวอักษร" },
+      { status: 400 },
+    );
+  }
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return Response.json({ error: "กรุณาระบุอีเมลที่ถูกต้อง" }, { status: 400 });
+  }
+
+  const { data: profile, error: profileLookupError } = await context.adminClient
+    .from("user_profiles")
+    .select("id")
+    .eq("id", userId)
+    .maybeSingle();
+  if (profileLookupError)
+    return Response.json({ error: profileLookupError.message }, { status: 500 });
+  if (!profile)
+    return Response.json({ error: "ไม่พบโปรไฟล์ผู้ใช้งาน" }, { status: 404 });
+
+  const { data: authData, error: authLookupError } =
+    await context.adminClient.auth.admin.getUserById(userId);
+  if (authLookupError || !authData.user)
+    return Response.json(
+      { error: authLookupError?.message || "ไม่พบบัญชีผู้ใช้งาน" },
+      { status: authLookupError?.status || 404 },
+    );
+
+  const emailChanged = authData.user.email?.toLowerCase() !== email;
+  let emailConfirmedAt = authData.user.email_confirmed_at || null;
+  if (emailChanged) {
+    const { data, error } =
+      await context.adminClient.auth.admin.updateUserById(userId, { email });
+    if (error) return Response.json({ error: error.message }, { status: 400 });
+    emailConfirmedAt = data.user?.email_confirmed_at || null;
+  }
+
+  const { data: updatedProfile, error: updateError } = await context.adminClient
+    .from("user_profiles")
+    .update({ email, full_name: fullName })
+    .eq("id", userId)
+    .select("id")
+    .maybeSingle();
+  if (updateError || !updatedProfile) {
+    const reason = updateError?.message || "ไม่พบโปรไฟล์ผู้ใช้งาน";
+    return Response.json(
+      {
+        error: emailChanged
+          ? `เปลี่ยนอีเมลเข้าสู่ระบบแล้ว แต่บันทึกโปรไฟล์ไม่สำเร็จ กรุณาลองบันทึกอีกครั้ง: ${reason}`
+          : `บันทึกโปรไฟล์ไม่สำเร็จ: ${reason}`,
+      },
+      { status: 500 },
+    );
+  }
+
+  return Response.json({ updated: true, email, fullName, emailConfirmedAt });
+}
+
 export async function PATCH(request: Request) {
   const context = await getAdminContext(request);
   if (!context.ok)

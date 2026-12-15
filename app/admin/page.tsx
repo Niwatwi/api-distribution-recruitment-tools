@@ -5,6 +5,7 @@ import {
   AlertCircle,
   CheckCircle2,
   LoaderCircle,
+  Pencil,
   Plus,
   RefreshCw,
   ShieldCheck,
@@ -54,6 +55,15 @@ export default function AdminPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isInviting, setIsInviting] = useState(false);
   const [savingId, setSavingId] = useState("");
+  const [editingUser, setEditingUser] = useState<{
+    id: string;
+    fullName: string;
+    email: string;
+  } | null>(null);
+  const [isSavingIdentity, setIsSavingIdentity] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isSavingPassword, setIsSavingPassword] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
@@ -142,6 +152,65 @@ export default function AdminPage() {
     }
   };
 
+  const saveIdentity = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!editingUser) return;
+    setIsSavingIdentity(true);
+    setNotice(null);
+    try {
+      const result = await requestAdminApi("/api/admin/users", "PUT", {
+        userId: editingUser.id,
+        fullName: editingUser.fullName,
+        email: editingUser.email,
+      });
+      updateUser(editingUser.id, {
+        full_name: result.fullName,
+        email: result.email,
+        email_confirmed_at: result.emailConfirmedAt,
+      });
+      setEditingUser({
+        id: editingUser.id,
+        fullName: result.fullName,
+        email: result.email,
+      });
+      setNotice({ kind: "success", text: "บันทึกข้อมูลผู้ใช้แล้ว" });
+    } catch (error) {
+      setNotice({
+        kind: "error",
+        text: error instanceof Error ? error.message : "บันทึกข้อมูลไม่สำเร็จ",
+      });
+    } finally {
+      setIsSavingIdentity(false);
+    }
+  };
+
+  const savePassword = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!editingUser) return;
+    setNotice(null);
+    if (newPassword !== confirmPassword) {
+      setNotice({ kind: "error", text: "รหัสผ่านยืนยันไม่ตรงกัน" });
+      return;
+    }
+    setIsSavingPassword(true);
+    try {
+      await requestAdminApi("/api/admin/users/password", "PUT", {
+        userId: editingUser.id,
+        password: newPassword,
+      });
+      setNewPassword("");
+      setConfirmPassword("");
+      setNotice({ kind: "success", text: "ตั้งรหัสผ่านใหม่แล้ว" });
+    } catch (error) {
+      setNotice({
+        kind: "error",
+        text: error instanceof Error ? error.message : "ตั้งรหัสผ่านไม่สำเร็จ",
+      });
+    } finally {
+      setIsSavingPassword(false);
+    }
+  };
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-7 lg:px-9">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#343434] pb-5">
@@ -151,7 +220,7 @@ export default function AdminPage() {
           </div>
           <h1 className="text-2xl font-semibold text-white">จัดการผู้ใช้งาน</h1>
           <p className="mt-1 text-sm text-slate-400">
-            กำหนดบทบาท พื้นที่ และสถานะการเข้าใช้ระบบ
+            แก้ไขข้อมูลผู้ใช้ กำหนดบทบาท พื้นที่ และสถานะการเข้าใช้ระบบ
           </p>
         </div>
         <button
@@ -280,7 +349,7 @@ export default function AdminPage() {
                 <th className="px-3 py-3 font-medium">เขต</th>
                 <th className="px-3 py-3 font-medium">สถานะ</th>
                 <th className="px-3 py-3 font-medium">เข้าใช้ล่าสุด</th>
-                <th className="px-3 py-3 text-right font-medium">บันทึก</th>
+                <th className="px-3 py-3 text-right font-medium">จัดการ</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#2b2b2b]">
@@ -309,6 +378,111 @@ export default function AdminPage() {
                       {!user.email_confirmed_at && (
                         <div className="mt-1 text-[11px] text-[#D8423A]">
                           ยังไม่ยืนยันอีเมล
+                        </div>
+                      )}
+                      {editingUser?.id === user.id && (
+                        <div className="mt-3 grid min-w-56 gap-3">
+                          <form onSubmit={saveIdentity} className="grid gap-2">
+                            <label className="grid gap-1 text-xs text-slate-400">
+                              ชื่อ-นามสกุล
+                              <input
+                                required
+                                maxLength={160}
+                                value={editingUser.fullName}
+                                onChange={(event) =>
+                                  setEditingUser({
+                                    ...editingUser,
+                                    fullName: event.target.value,
+                                  })
+                                }
+                                className="h-9 rounded border border-[#414141] bg-[#171717] px-2 text-sm text-white"
+                              />
+                            </label>
+                            <label className="grid gap-1 text-xs text-slate-400">
+                              อีเมลเข้าสู่ระบบ
+                              <input
+                                required
+                                type="email"
+                                maxLength={254}
+                                value={editingUser.email}
+                                onChange={(event) =>
+                                  setEditingUser({
+                                    ...editingUser,
+                                    email: event.target.value,
+                                  })
+                                }
+                                className="h-9 rounded border border-[#414141] bg-[#171717] px-2 text-sm text-white"
+                              />
+                            </label>
+                            <p className="text-xs text-slate-400">
+                              การเปลี่ยนอีเมลมีผลต่อการเข้าสู่ระบบ
+                              รหัสผ่านต้องบันทึกแยกด้านล่าง
+                            </p>
+                            <div className="flex gap-2">
+                              <button
+                                type="submit"
+                                disabled={isSavingIdentity || isSavingPassword}
+                                className="rounded border border-[#83BD78]/40 px-3 py-1.5 text-xs font-medium text-[#a6d79d] hover:bg-[#83BD78]/10 disabled:opacity-50"
+                              >
+                                {isSavingIdentity ? "กำลังบันทึก" : "บันทึกข้อมูล"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isSavingIdentity || isSavingPassword}
+                                onClick={() => {
+                                  setEditingUser(null);
+                                  setNewPassword("");
+                                  setConfirmPassword("");
+                                }}
+                                className="rounded border border-[#414141] px-3 py-1.5 text-xs text-slate-300 hover:bg-white/5 disabled:opacity-50"
+                              >
+                                ยกเลิก
+                              </button>
+                            </div>
+                          </form>
+                          <form
+                            onSubmit={savePassword}
+                            className="grid gap-2 border-t border-[#414141] pt-3"
+                          >
+                            <label className="grid gap-1 text-xs text-slate-400">
+                              รหัสผ่านใหม่
+                              <input
+                                required
+                                type="password"
+                                autoComplete="new-password"
+                                minLength={8}
+                                maxLength={72}
+                                value={newPassword}
+                                onChange={(event) => setNewPassword(event.target.value)}
+                                className="h-9 rounded border border-[#414141] bg-[#171717] px-2 text-sm text-white"
+                              />
+                            </label>
+                            <label className="grid gap-1 text-xs text-slate-400">
+                              ยืนยันรหัสผ่านใหม่
+                              <input
+                                required
+                                type="password"
+                                autoComplete="new-password"
+                                minLength={8}
+                                maxLength={72}
+                                value={confirmPassword}
+                                onChange={(event) => setConfirmPassword(event.target.value)}
+                                className="h-9 rounded border border-[#414141] bg-[#171717] px-2 text-sm text-white"
+                              />
+                            </label>
+                            <p className="text-xs text-slate-400">
+                              อย่างน้อย 8 ตัวอักษร ไม่เกิน 72 ไบต์
+                            </p>
+                            <button
+                              type="submit"
+                              disabled={isSavingIdentity || isSavingPassword}
+                              className="justify-self-start rounded border border-[#83BD78]/40 px-3 py-1.5 text-xs font-medium text-[#a6d79d] hover:bg-[#83BD78]/10 disabled:opacity-50"
+                            >
+                              {isSavingPassword
+                                ? "กำลังตั้งรหัสผ่าน"
+                                : "ตั้งรหัสผ่านใหม่"}
+                            </button>
+                          </form>
                         </div>
                       )}
                     </td>
@@ -379,6 +553,23 @@ export default function AdminPage() {
                         : "ยังไม่เคยเข้าใช้"}
                     </td>
                     <td className="px-3 py-3 text-right">
+                      <button
+                        type="button"
+                        aria-label={`แก้ไขข้อมูล ${user.email}`}
+                        disabled={isSavingIdentity || isSavingPassword}
+                        onClick={() => {
+                          setNewPassword("");
+                          setConfirmPassword("");
+                          setEditingUser({
+                            id: user.id,
+                            fullName: user.full_name,
+                            email: user.email,
+                          });
+                        }}
+                        className="mr-2 inline-flex items-center gap-1 rounded border border-[#414141] px-3 py-1.5 text-xs text-slate-200 hover:bg-white/5 disabled:opacity-50"
+                      >
+                        <Pencil size={13} /> แก้ไข
+                      </button>
                       <button
                         type="button"
                         onClick={() => void saveUser(user)}
