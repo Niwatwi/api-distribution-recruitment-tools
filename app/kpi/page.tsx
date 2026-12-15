@@ -15,7 +15,7 @@ import {
 const STATUS_BADGES: any = {
   ปกติ: "bg-emerald-950/40 text-emerald-400 border border-emerald-500/20",
   รอลงงาน: "bg-sky-950/40 text-sky-400 border border-sky-500/20",
-  ระงับการใช้งาน: "bg-slate-900/60 text-slate-400 border border-slate-700/30",
+  ระงับการใช้งาน: "theme-neutral-status bg-slate-900/60 text-slate-400 border border-slate-700/30",
   สรรหา: "bg-amber-950/40 text-amber-400 border border-amber-500/20",
   แจ้งลาออก: "bg-rose-950/40 text-rose-400 border border-rose-500/20",
 };

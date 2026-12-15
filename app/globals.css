@@ -11,15 +11,15 @@ html[data-theme="dark"] {
   color-scheme: dark;
   --theme-page-gradient: linear-gradient(
     125deg,
-    #2d2528 0%,
-    #242c27 52%,
-    #2c2d30 100%
+    #632a3d 0%,
+    #303247 50%,
+    #20384b 100%
   );
   --theme-panel-gradient: linear-gradient(
     135deg,
-    #373133 0%,
-    #303531 55%,
-    #353437 100%
+    #43323e 0%,
+    #343846 55%,
+    #2b3c4b 100%
   );
 }
 
@@ -36,7 +36,7 @@ html[data-theme="light"] {
 /* พี่ยอดสามารถใส่ CSS เพิ่มเติมตรงนี้ได้ครับ แต่ส่วนใหญ่ไม่ต้องใส่แล้ว เพราะ Tailwind จัดการให้หมด */
 @layer base {
   body {
-    background: var(--theme-page-gradient, #242c27);
+    background: var(--theme-page-gradient, #303247);
     color: #e2e8f0;
   }
 }
@@ -54,15 +54,15 @@ html[data-theme="dark"] [class*="text-slate-600"]:not(:hover) {
 }
 
 html[data-theme="dark"] [class*="bg-[#0"] {
-  background-color: #292729 !important;
+  background-color: #292f3d !important;
 }
 
 html[data-theme="dark"] [class*="bg-[#1"] {
-  background-color: #302e30 !important;
+  background-color: #303746 !important;
 }
 
 html[data-theme="dark"] [class*="bg-[#2"] {
-  background-color: #373537 !important;
+  background-color: #39414f !important;
 }
 
 html[data-theme="dark"] .api-app-shell,
@@ -74,8 +74,8 @@ html[data-theme="dark"] .theme-page-surface {
 html[data-theme="dark"] .api-app-shell aside,
 html[data-theme="dark"] .api-app-shell header,
 html[data-theme="dark"] .api-app-shell footer {
-  background-color: #302e30 !important;
-  border-color: #494447 !important;
+  background-color: #292f3e !important;
+  border-color: #495365 !important;
 }
 
 html[data-theme="dark"] [class*="bg-linear-to-br"] {
@@ -185,6 +185,11 @@ html[data-theme="light"] [class*="bg-rose-950"] {
   background-color: #fbe9ed !important;
 }
 
+html[data-theme="light"] .theme-neutral-status {
+  background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] [class~="text-emerald-100"],
 html[data-theme="light"] [class*="text-emerald-200"],
 html[data-theme="light"] [class*="text-emerald-300"],
 html[data-theme="light"] [class*="text-emerald-400"],
@@ -217,6 +222,7 @@ html[data-theme="light"] [class*="text-teal-500"] {
   color: #245c91 !important;
 }
 
+html[data-theme="light"] [class~="text-amber-100"],
 html[data-theme="light"] [class*="text-amber-200"],
 html[data-theme="light"] [class*="text-amber-300"],
 html[data-theme="light"] [class*="text-amber-400"],
@@ -232,10 +238,12 @@ html[data-theme="light"] [class*="text-orange-500"] {
   color: #805500 !important;
 }
 
+html[data-theme="light"] [class~="text-rose-100"],
 html[data-theme="light"] [class*="text-rose-200"],
 html[data-theme="light"] [class*="text-rose-300"],
 html[data-theme="light"] [class*="text-rose-400"],
 html[data-theme="light"] [class*="text-rose-500"],
+html[data-theme="light"] [class~="text-red-100"],
 html[data-theme="light"] [class*="text-red-200"],
 html[data-theme="light"] [class*="text-red-300"],
 html[data-theme="light"] [class*="text-red-400"],

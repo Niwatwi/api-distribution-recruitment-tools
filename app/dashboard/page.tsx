@@ -1563,7 +1563,9 @@ export default function CompleteManpowerWarRoom() {
               Active Filtered
             </span>
           </div>
-          <div className="p-2 bg-slate-800/80 text-slate-400 rounded-lg">
+          <div
+            className={`p-2 rounded-lg ${isDarkMode ? "bg-slate-800/80 text-slate-400" : "bg-slate-100 text-slate-700"}`}
+          >
             <Users size={16} />
           </div>
         </div>
