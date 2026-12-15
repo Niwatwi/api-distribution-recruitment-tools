@@ -35,7 +35,7 @@ export function ApiDistributionLogo({
 
 export function ApiDistributionFooter() {
   return (
-    <footer className="border-t border-[#343434] bg-[#101010] px-5 py-5 text-slate-400 print:hidden sm:px-8">
+    <footer className="border-t border-[#334155] bg-[#172235] px-5 py-5 text-slate-400 print:hidden sm:px-8">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <Image

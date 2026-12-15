@@ -493,7 +493,7 @@ export default function CompleteManpowerWarRoom() {
         icon: "success",
         title: "บันทึกโควตาสำเร็จ!",
         text: "ข้อมูลกรอบกำลังพลถูกอัปเดตและซิงค์ไปหน้าห้องคะแนน KPI เรียบร้อยแล้วครับพี่!",
-        background: isDarkMode ? "#0B132B" : "#ffffff",
+        background: isDarkMode ? "#25354a" : "#ffffff",
         color: isDarkMode ? "#f8fafc" : "#1e293b",
         confirmButtonColor: "#10b981",
       });
@@ -505,7 +505,7 @@ export default function CompleteManpowerWarRoom() {
         text:
           err.message ||
           "เกิดปัญหาขัดข้องเกี่ยวกับการยืนยันสิทธิ์เข้าตาราง area_targets",
-        background: isDarkMode ? "#0B132B" : "#ffffff",
+        background: isDarkMode ? "#25354a" : "#ffffff",
         color: isDarkMode ? "#f8fafc" : "#1e293b",
       });
     } finally {
@@ -604,10 +604,10 @@ export default function CompleteManpowerWarRoom() {
       icon: "question",
       showCancelButton: true,
       confirmButtonColor: "#ef4444",
-      cancelButtonColor: isDarkMode ? "#1C2541" : "#64748b",
+      cancelButtonColor: isDarkMode ? "#2b3c53" : "#64748b",
       confirmButtonText: "ใช่, ออกจากระบบ",
       cancelButtonText: "ยกเลิก",
-      background: isDarkMode ? "#0B132B" : "#ffffff",
+      background: isDarkMode ? "#25354a" : "#ffffff",
       color: isDarkMode ? "#f8fafc" : "#1e293b",
     }).then(async (result) => {
       if (result.isConfirmed) {
@@ -1055,7 +1055,7 @@ export default function CompleteManpowerWarRoom() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col gap-6 font-sans p-4 md:p-6 select-none transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#060A13] via-[#101b34] to-[#092d35] text-slate-100" : "bg-[#f8fafc] text-slate-800"}`}
+      className={`min-h-screen flex flex-col gap-6 font-sans p-4 md:p-6 select-none transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#172235] via-[#203149] to-[#1d5147] text-slate-100" : "bg-[#f8fafc] text-slate-800"}`}
     >
       {/* Header Bar */}
       <div
@@ -1613,7 +1613,7 @@ export default function CompleteManpowerWarRoom() {
         className="order-5 grid grid-cols-1 lg:grid-cols-2 gap-6"
       >
         <div
-          className={`border p-4 rounded-2xl shadow-xl space-y-3 min-h-80 transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#0B132B] via-[#14223f] to-[#102b38] border-[#1C2541]" : "bg-white border-slate-200"}`}
+          className={`border p-4 rounded-2xl shadow-xl space-y-3 min-h-80 transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#25354a] via-[#2b3c53] to-[#214b49] border-[#334155]" : "bg-white border-slate-200"}`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4
@@ -1814,7 +1814,7 @@ export default function CompleteManpowerWarRoom() {
         </div>
 
         <div
-          className={`border p-4 rounded-2xl shadow-xl space-y-3 min-h-80 transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#0B132B] via-[#14223f] to-[#102b38] border-[#1C2541]" : "bg-white border-slate-200"}`}
+          className={`border p-4 rounded-2xl shadow-xl space-y-3 min-h-80 transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#25354a] via-[#2b3c53] to-[#214b49] border-[#334155]" : "bg-white border-slate-200"}`}
         >
           <h4
             className={`text-xs font-black uppercase ${isDarkMode ? "text-white" : "text-slate-900"}`}
@@ -1866,7 +1866,7 @@ export default function CompleteManpowerWarRoom() {
         </div>
 
         <div
-          className={`border p-4 rounded-2xl shadow-xl space-y-2 lg:col-span-2 min-h-75 transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#0B132B] via-[#14223f] to-[#102b38] border-[#1C2541]" : "bg-white border-slate-200"}`}
+          className={`border p-4 rounded-2xl shadow-xl space-y-2 lg:col-span-2 min-h-75 transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#25354a] via-[#2b3c53] to-[#214b49] border-[#334155]" : "bg-white border-slate-200"}`}
         >
           <h4
             className={`text-xs font-black uppercase ${isDarkMode ? "text-white" : "text-slate-900"}`}

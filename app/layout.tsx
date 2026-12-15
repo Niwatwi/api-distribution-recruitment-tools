@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="th" data-theme="dark">
-      <body className="min-h-screen bg-[#101010] print:bg-white">
+      <body className="min-h-screen bg-[#172235] print:bg-white">
         <ThemeProvider>
           <AppShell>{children}</AppShell>
         </ThemeProvider>

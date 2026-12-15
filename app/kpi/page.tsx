@@ -762,7 +762,7 @@ export default function KPIDashboard() {
   const totalPagesCount = Math.ceil(searchedRows.length / rowsPerPage);
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#060608] via-[#111a2c] to-[#06383a] text-white p-4 md:p-8 space-y-6 font-sans select-none print:bg-white print:text-black print:p-0">
+    <div className="min-h-screen bg-linear-to-br from-[#172235] via-[#203149] to-[#1d5147] text-white p-4 md:p-8 space-y-6 font-sans select-none print:bg-white print:text-black print:p-0">
       {/* SCREEN VIEW */}
       <div className="print:hidden space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-4">
@@ -776,7 +776,7 @@ export default function KPIDashboard() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 px-4 py-1.5 rounded-xl font-mono text-xs flex items-center gap-2 text-slate-300">
+            <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 px-4 py-1.5 rounded-xl font-mono text-xs flex items-center gap-2 text-slate-300">
               <Clock size={13} className="text-blue-400 animate-pulse" />
               <span>
                 {isMounted ? currentTime.toLocaleDateString("th-TH") : "..."}
@@ -807,7 +807,7 @@ export default function KPIDashboard() {
         </div>
 
         {/* Filters */}
-        <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
+        <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 rounded-2xl p-5 shadow-xl space-y-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-bold">
             <div>
               <label className="block text-slate-500 mb-1.5 uppercase text-[9px]">
@@ -908,7 +908,7 @@ export default function KPIDashboard() {
 
         {/* Counter Blocks */}
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
-          <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 p-4 rounded-xl">
+          <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 p-4 rounded-xl">
             <p className="text-slate-500 text-[9px] uppercase font-bold tracking-wider">
               Target Approve (MER,COM,BA)
             </p>
@@ -917,7 +917,7 @@ export default function KPIDashboard() {
             </h2>
             <MtdTrendChart values={mtdTrend.target} color="#94a3b8" />
           </div>
-          <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 p-4 rounded-xl">
+          <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 p-4 rounded-xl">
             <p className="text-slate-500 text-[9px] uppercase font-bold tracking-wider">
               {'Actual "ปกติ" (MER,COM,BA)'}
             </p>
@@ -926,7 +926,7 @@ export default function KPIDashboard() {
             </h2>
             <MtdTrendChart values={mtdTrend.active} color="#34d399" />
           </div>
-          <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 p-4 rounded-xl">
+          <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 p-4 rounded-xl">
             <p className="text-slate-500 text-[9px] uppercase font-bold tracking-wider">
               Base KPI Score (%)
             </p>
@@ -935,7 +935,7 @@ export default function KPIDashboard() {
             </h2>
             <MtdTrendChart values={mtdTrend.base} color="#60a5fa" />
           </div>
-          <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 p-4 rounded-xl border-l-4 border-l-rose-500">
+          <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 p-4 rounded-xl border-l-4 border-l-rose-500">
             <p className="text-rose-400 text-[9px] uppercase font-bold tracking-wider flex items-center gap-1">
               <AlertTriangle size={10} /> Avg Scale Penalty
             </p>
@@ -944,7 +944,7 @@ export default function KPIDashboard() {
             </h2>
             <MtdTrendChart values={mtdTrend.penalty} color="#fb7185" />
           </div>
-          <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 p-4 rounded-xl border-l-4 border-l-yellow-500 col-span-2 lg:col-span-1">
+          <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 p-4 rounded-xl border-l-4 border-l-yellow-500 col-span-2 lg:col-span-1">
             <p className="text-yellow-400 text-[9px] uppercase font-bold tracking-wider">
               Final Adjusted KPI
             </p>
@@ -956,7 +956,7 @@ export default function KPIDashboard() {
         </div>
 
         {/* Tables Section */}
-        <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
           <div className="p-4 bg-[#121217] border-b border-white/5">
             <h3 className="text-xs font-black uppercase text-white tracking-wider">
               ตารางสรุปคะแนนประเมิน KPI & Scale Turnover Deduction รายพื้นที่
@@ -1030,7 +1030,7 @@ export default function KPIDashboard() {
         </div>
 
         {/* ทำเนียบพนักงาน */}
-        <div className="bg-linear-to-br from-[#101827] via-[#122034] to-[#0a3033] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="bg-linear-to-br from-[#26364a] via-[#2b3c53] to-[#214b49] border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
           <div className="p-4 bg-[#121217] border-b border-white/5 flex items-center justify-between">
             <div className="relative w-full sm:w-72">
               <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">

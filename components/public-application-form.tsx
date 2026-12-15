@@ -802,7 +802,7 @@ const collectApplicationEntries = (
 };
 
 const inputClass =
-  "mt-1.5 w-full rounded-lg border border-[#2A3548] bg-[#101926] px-3.5 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/15";
+  "mt-1.5 w-full rounded-lg border border-[#40516b] bg-[#263548] px-3.5 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/15";
 
 const escapeApplicationHtml = (value: string) =>
   value.replace(/[&<>"']/g, (character) => {
@@ -1215,8 +1215,8 @@ export function PublicApplicationForm({
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-linear-to-br from-[#0B0F19] via-[#111b2d] to-[#07383a] text-slate-200">
-      <header className="border-b border-[#1E293B] bg-[#111726] px-5 py-4 sm:px-8">
+    <div className="public-application-page flex min-h-screen flex-col bg-linear-to-br from-[#172235] via-[#203149] to-[#1d5147] text-slate-200">
+      <header className="border-b border-[#334155] bg-[#1d2a3d] px-5 py-4 sm:px-8">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
           <ApiDistributionLogo />
           <ThemeToggle />
@@ -1231,7 +1231,7 @@ export function PublicApplicationForm({
               กำลังโหลดรายละเอียดตำแหน่ง...
             </div>
           ) : state.type === "error" && !job ? (
-            <div className="mx-auto max-w-xl rounded-xl border border-rose-500/20 bg-[#111926] p-6 text-center sm:p-9">
+            <div className="mx-auto max-w-xl rounded-xl border border-rose-500/20 bg-[#25354a] p-6 text-center sm:p-9">
               <CircleAlert className="mx-auto mb-3 text-rose-300" size={24} />
               <h1 className="text-xl font-semibold text-white">
                 ไม่สามารถเปิดใบสมัครได้
@@ -1241,7 +1241,7 @@ export function PublicApplicationForm({
               </p>
             </div>
           ) : state.type === "success" ? (
-            <div className="mx-auto max-w-xl rounded-xl border border-emerald-500/20 bg-[#111926] p-6 text-center sm:p-9">
+            <div className="mx-auto max-w-xl rounded-xl border border-emerald-500/20 bg-[#25354a] p-6 text-center sm:p-9">
               <CheckCircle2
                 className="mx-auto mb-4 text-emerald-300"
                 size={30}
@@ -1296,8 +1296,8 @@ export function PublicApplicationForm({
               )}
             </div>
           ) : job ? (
-            <div className="overflow-hidden rounded-xl border border-[#253044] bg-[#111926]/90">
-              <div className="border-b border-[#253044] bg-[#101A28] px-5 py-6 sm:px-8">
+            <div className="overflow-hidden rounded-xl border border-[#40516b] bg-[#25354a]/95">
+              <div className="border-b border-[#40516b] bg-[#26364a] px-5 py-6 sm:px-8">
                 <p className="text-xs font-semibold uppercase text-emerald-300">
                   Careers · {job.job_code}
                 </p>
@@ -1397,7 +1397,7 @@ export function PublicApplicationForm({
                           ประกาศบริษัทตามแบบฟอร์ม: บริษัทไม่รับผู้ที่สูบบุหรี่
                           โปรดอ่านเงื่อนไขการสมัครให้ครบถ้วนก่อนส่งใบสมัคร
                         </div>
-                        <label className="flex items-start gap-3 rounded-md border border-[#2A3548] bg-[#0D1520] p-3 text-xs leading-5 text-slate-300">
+                        <label className="flex items-start gap-3 rounded-md border border-[#40516b] bg-[#223147] p-3 text-xs leading-5 text-slate-300">
                           <input
                             checked={sensitiveDataConsent}
                             className="mt-1 accent-emerald-500"
@@ -1444,7 +1444,7 @@ export function PublicApplicationForm({
                     )}
                     {page.number === 4 && (
                       <>
-                        <div className="space-y-2 rounded-md border border-[#2A3548] bg-[#0D1520] p-4 text-xs leading-5 text-slate-300">
+                        <div className="space-y-2 rounded-md border border-[#40516b] bg-[#223147] p-4 text-xs leading-5 text-slate-300">
                           <h3 className="font-semibold text-white">
                             คำเตือนและคำรับรองผู้สมัคร
                           </h3>
@@ -1458,7 +1458,7 @@ export function PublicApplicationForm({
                             และผู้สมัครสามารถติดต่อบริษัทเพื่อใช้สิทธิตามกฎหมายคุ้มครองข้อมูลส่วนบุคคลได้
                           </p>
                         </div>
-                        <label className="flex items-start gap-3 rounded-md border border-[#2A3548] bg-[#0D1520] p-4 text-xs leading-5 text-slate-300">
+                        <label className="flex items-start gap-3 rounded-md border border-[#40516b] bg-[#223147] p-4 text-xs leading-5 text-slate-300">
                           <input
                             checked={privacyConsent}
                             className="mt-1 accent-emerald-500"
@@ -1943,7 +1943,7 @@ export function PublicApplicationForm({
                     />
                   </label>
 
-                  <section className="rounded-lg border border-[#2A3548] bg-[#0D1520] p-4">
+                  <section className="rounded-lg border border-[#40516b] bg-[#223147] p-4">
                     <label className="flex items-start gap-3 text-xs leading-5 text-slate-300">
                       <input
                         checked={privacyConsent}

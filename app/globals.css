@@ -10,8 +10,33 @@
 /* พี่ยอดสามารถใส่ CSS เพิ่มเติมตรงนี้ได้ครับ แต่ส่วนใหญ่ไม่ต้องใส่แล้ว เพราะ Tailwind จัดการให้หมด */
 @layer base {
   body {
-    @apply bg-[#101010] text-slate-200;
+    background-color: #172235;
+    color: #e2e8f0;
   }
+}
+
+html[data-theme="dark"] [class*="text-slate-400"]:not(:hover) {
+  color: #a9bad0;
+}
+
+html[data-theme="dark"] [class*="text-slate-500"]:not(:hover) {
+  color: #91a5bf;
+}
+
+html[data-theme="dark"] [class*="text-slate-600"]:not(:hover) {
+  color: #8195af;
+}
+
+html[data-theme="dark"] [class*="bg-[#0"] {
+  background-color: #25354a !important;
+}
+
+html[data-theme="dark"] [class*="bg-[#1"] {
+  background-color: #2b3c53 !important;
+}
+
+html[data-theme="dark"] [class*="bg-[#2"] {
+  background-color: #33455b !important;
 }
 
 html[data-theme="light"] {
@@ -55,6 +80,11 @@ html[data-theme="light"] [class*="text-slate-600"] {
   color: #64748b !important;
 }
 
+html[data-theme="light"] [class*="from-[#"] {
+  background-image: none !important;
+  background-color: #fff !important;
+}
+
 html[data-theme="light"] input[class*="text-white"],
 html[data-theme="light"] select[class*="text-white"],
 html[data-theme="light"] textarea[class*="text-white"] {
@@ -76,6 +106,94 @@ html[data-theme="light"] .api-app-shell aside {
 
 html[data-theme="light"] .api-app-shell main {
   background-color: #edf5e9;
+}
+
+html[data-theme="light"] .api-app-shell nav a[aria-current="page"] {
+  color: #3f7948 !important;
+}
+
+html[data-theme="light"] .api-app-shell nav a:not([aria-current="page"]) {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .public-application-page {
+  background-color: #f1f5f9 !important;
+  background-image: none !important;
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] [class*="bg-emerald-950"] {
+  background-color: #e8f4eb !important;
+}
+
+html[data-theme="light"] [class*="bg-sky-950"] {
+  background-color: #e8f2fb !important;
+}
+
+html[data-theme="light"] [class*="bg-amber-950"] {
+  background-color: #fbf2df !important;
+}
+
+html[data-theme="light"] [class*="bg-rose-950"] {
+  background-color: #fbe9ed !important;
+}
+
+html[data-theme="light"] [class*="text-emerald-200"],
+html[data-theme="light"] [class*="text-emerald-300"],
+html[data-theme="light"] [class*="text-emerald-400"],
+html[data-theme="light"] [class*="text-emerald-500"],
+html[data-theme="light"] [class*="text-green-200"],
+html[data-theme="light"] [class*="text-green-300"],
+html[data-theme="light"] [class*="text-green-400"],
+html[data-theme="light"] [class*="text-green-500"],
+html[data-theme="light"] [class*="text-[#83BD78]"],
+html[data-theme="light"] [class*="text-[#a6d79d]"] {
+  color: #397343 !important;
+}
+
+html[data-theme="light"] [class*="text-blue-200"],
+html[data-theme="light"] [class*="text-blue-300"],
+html[data-theme="light"] [class*="text-blue-400"],
+html[data-theme="light"] [class*="text-blue-500"],
+html[data-theme="light"] [class*="text-sky-200"],
+html[data-theme="light"] [class*="text-sky-300"],
+html[data-theme="light"] [class*="text-sky-400"],
+html[data-theme="light"] [class*="text-sky-500"],
+html[data-theme="light"] [class*="text-cyan-200"],
+html[data-theme="light"] [class*="text-cyan-300"],
+html[data-theme="light"] [class*="text-cyan-400"],
+html[data-theme="light"] [class*="text-cyan-500"],
+html[data-theme="light"] [class*="text-teal-200"],
+html[data-theme="light"] [class*="text-teal-300"],
+html[data-theme="light"] [class*="text-teal-400"],
+html[data-theme="light"] [class*="text-teal-500"] {
+  color: #245c91 !important;
+}
+
+html[data-theme="light"] [class*="text-amber-200"],
+html[data-theme="light"] [class*="text-amber-300"],
+html[data-theme="light"] [class*="text-amber-400"],
+html[data-theme="light"] [class*="text-amber-500"],
+html[data-theme="light"] [class*="text-yellow-200"],
+html[data-theme="light"] [class*="text-yellow-300"],
+html[data-theme="light"] [class*="text-yellow-400"],
+html[data-theme="light"] [class*="text-yellow-500"],
+html[data-theme="light"] [class*="text-orange-200"],
+html[data-theme="light"] [class*="text-orange-300"],
+html[data-theme="light"] [class*="text-orange-400"],
+html[data-theme="light"] [class*="text-orange-500"] {
+  color: #805500 !important;
+}
+
+html[data-theme="light"] [class*="text-rose-200"],
+html[data-theme="light"] [class*="text-rose-300"],
+html[data-theme="light"] [class*="text-rose-400"],
+html[data-theme="light"] [class*="text-rose-500"],
+html[data-theme="light"] [class*="text-red-200"],
+html[data-theme="light"] [class*="text-red-300"],
+html[data-theme="light"] [class*="text-red-400"],
+html[data-theme="light"] [class*="text-red-500"] {
+  color: #b42332 !important;
 }
 
 @media print {
