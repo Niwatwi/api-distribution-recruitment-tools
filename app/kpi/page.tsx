@@ -762,7 +762,7 @@ export default function KPIDashboard() {
   const totalPagesCount = Math.ceil(searchedRows.length / rowsPerPage);
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-[#172235] via-[#203149] to-[#1d5147] text-white p-4 md:p-8 space-y-6 font-sans select-none print:bg-white print:text-black print:p-0">
+    <div className="theme-page-surface min-h-screen text-slate-100 p-4 md:p-8 space-y-6 font-sans select-none print:bg-white print:text-black print:p-0">
       {/* SCREEN VIEW */}
       <div className="print:hidden space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-4">

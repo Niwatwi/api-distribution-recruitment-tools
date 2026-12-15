@@ -61,13 +61,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       if (pathname === "/login" || pathname.startsWith("/apply/")) return;
       const { data: authData } = await supabase.auth.getUser();
       if (!authData.user) return;
-      const { data: profile } = await supabase
+      const { data: profile, error: profileError } = await supabase
         .from("user_profiles")
         .select("role,is_active")
         .eq("id", authData.user.id)
         .maybeSingle();
-      if (!cancelled)
-        setProfileRole(profile?.is_active === true ? profile.role : null);
+      let role = profile?.is_active === true ? profile.role : null;
+      const missingProfileSchema =
+        profileError?.code === "42P01" ||
+        profileError?.code === "PGRST205" ||
+        profileError?.code === "42703" ||
+        profileError?.code === "PGRST204";
+
+      if ((!profile && !profileError) || missingProfileSchema) {
+        const { data: legacyRole, error: legacyRoleError } = await supabase
+          .from("ats_user_roles")
+          .select("role")
+          .eq("user_id", authData.user.id)
+          .maybeSingle();
+
+        if (legacyRoleError) {
+          console.error("Navigation role lookup failed", {
+            code: legacyRoleError.code,
+            message: legacyRoleError.message,
+          });
+        } else if (legacyRole?.role === "admin") {
+          role = "admin";
+        } else if (legacyRole?.role === "recruiter") {
+          role = "hr";
+        }
+      } else if (profileError) {
+        console.error("Navigation profile lookup failed", {
+          code: profileError.code,
+          message: profileError.message,
+        });
+      }
+
+      if (!cancelled) setProfileRole(role);
     };
     void loadRole();
     return () => {

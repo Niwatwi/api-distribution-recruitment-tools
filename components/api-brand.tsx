@@ -12,7 +12,7 @@ export function ApiDistributionLogo({
   return (
     <span className="inline-flex min-w-0 items-center gap-3">
       <Image
-        src="/api-distribution-mark.svg"
+        src="/api-distribution-mark.png"
         alt=""
         aria-hidden="true"
         width={compact ? 34 : 48}
@@ -39,7 +39,7 @@ export function ApiDistributionFooter() {
       <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
           <Image
-            src="/api-distribution-mark.svg"
+            src="/api-distribution-mark.png"
             alt=""
             aria-hidden="true"
             width={34}

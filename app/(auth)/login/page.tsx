@@ -76,9 +76,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#090D16] px-4">
-      <div className="absolute top-[-20%] left-[-10%] w-125 h-125 rounded-full bg-blue-500/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-125 h-125 rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none" />
+    <div className="theme-page-surface relative flex min-h-screen flex-col overflow-hidden px-4">
+      <div className="pointer-events-none absolute top-[-20%] left-[-10%] h-125 w-125 rounded-full bg-rose-900/10 blur-[120px]" />
+      <div className="pointer-events-none absolute right-[-10%] bottom-[-20%] h-125 w-125 rounded-full bg-emerald-900/10 blur-[120px]" />
       <main className="relative z-10 flex flex-1 items-center justify-center py-10">
         <div className="w-full max-w-md">
           <div className="mb-8 flex flex-col items-center gap-4 text-center">

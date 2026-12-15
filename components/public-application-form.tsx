@@ -1215,7 +1215,7 @@ export function PublicApplicationForm({
   };
 
   return (
-    <div className="public-application-page flex min-h-screen flex-col bg-linear-to-br from-[#172235] via-[#203149] to-[#1d5147] text-slate-200">
+    <div className="public-application-page theme-page-surface flex min-h-screen flex-col text-slate-200">
       <header className="border-b border-[#334155] bg-[#1d2a3d] px-5 py-4 sm:px-8">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
           <ApiDistributionLogo />

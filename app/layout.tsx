@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   title: "API Distribution | Recruitment & Workforce",
   description: "ระบบสรรหาและบริหารกำลังคน บริษัท เอพีไอ ดิสทริบิวชั่น จำกัด",
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: "/api-distribution-mark.png",
+    shortcut: "/api-distribution-mark.png",
+    apple: "/api-distribution-mark.png",
   },
 };
 

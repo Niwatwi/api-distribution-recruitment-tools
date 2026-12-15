@@ -1055,7 +1055,7 @@ export default function CompleteManpowerWarRoom() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col gap-6 font-sans p-4 md:p-6 select-none transition-colors duration-300 ${isDarkMode ? "bg-linear-to-br from-[#172235] via-[#203149] to-[#1d5147] text-slate-100" : "bg-[#f8fafc] text-slate-800"}`}
+      className={`theme-page-surface min-h-screen flex flex-col gap-6 font-sans p-4 md:p-6 select-none transition-colors duration-300 ${isDarkMode ? "text-slate-100" : "text-slate-800"}`}
     >
       {/* Header Bar */}
       <div
